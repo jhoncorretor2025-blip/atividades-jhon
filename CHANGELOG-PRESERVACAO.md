@@ -4,6 +4,15 @@ Este arquivo é a referência obrigatória antes de qualquer alteração futura.
 Regra: não remover, substituir ou alterar uma funcionalidade existente sem solicitação explícita.
 Antes de publicar: ler este arquivo, conferir os arquivos atuais, fazer a alteração mínima e executar o checklist de regressão.
 
+## Estado funcional conhecido — V7.18
+
+### OpenCode separado entre Trabalho e Vida pessoal
+- Adicionado o card `usar-opencode-trabalho` em `ADM`, visível no modo Trabalho.
+- Adicionado o card `usar-opencode-pessoal` em `IA e DroidManiacos`, visível no modo Vida pessoal.
+- Os cards usam IDs distintos: marcar, adiar, pular ou concluir um não altera o outro; cada um mantém histórico, estatísticas, estimativas e classificações independentes.
+- Ambos abrem o site oficial do OpenCode em `https://opencode.ai/`.
+- Nenhuma atividade anterior foi removida, renomeada ou reclassificada.
+
 ## Estado funcional conhecido — V7.17
 
 ### Prioridade e contagem no modo celular
