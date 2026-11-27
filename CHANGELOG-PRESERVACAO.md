@@ -4,6 +4,14 @@ Este arquivo é a referência obrigatória antes de qualquer alteração futura.
 Regra: não remover, substituir ou alterar uma funcionalidade existente sem solicitação explícita.
 Antes de publicar: ler este arquivo, conferir os arquivos atuais, fazer a alteração mínima e executar o checklist de regressão.
 
+## Estado funcional conhecido — V7.19
+
+### Nova atividade comercial: robô de mensagens no WhatsApp
+- Adicionado o card `robo-whatsapp-leads` na área `Comercial`, frequência diária.
+- Objetivo: usar um robô para enviar mensagens automáticas a contatos comerciais cujos números não estão salvos na agenda.
+- A descrição orienta priorizar contatos que solicitaram ou autorizaram o recebimento, respeitar as regras do WhatsApp e evitar mensagens não solicitadas.
+- Nenhuma atividade existente foi removida, renomeada ou reclassificada.
+
 ## Estado funcional conhecido — V7.18
 
 ### OpenCode separado entre Trabalho e Vida pessoal
