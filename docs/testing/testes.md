@@ -1,43 +1,33 @@
-# Testes — Atividades do Jhon V3.9
+# Testes — Atividades do Jhon V7.24
 
 ## Verificações automatizadas
 O workflow `.github/workflows/validar-atividades.yml` executa `node tests/validar-atividades.js` em push, pull request e execução manual.
 
-- [ ] Estrutura e existência dos cinco módulos.
-- [ ] Ordem de carregamento no HTML.
-- [ ] Versão V3.9 no meta, cabeçalho, rodapé, ajuda e backup.
-- [ ] Cache-busting V3.9 nos arquivos.
-- [ ] Sintaxe de todos os módulos.
-- [ ] Presença das 51 atividades.
-- [ ] Chaves de armazenamento local preservadas.
-- [ ] Validação do backup e compatibilidade com campos opcionais.
-- [ ] Histórico, ranking e filtro por período preservados.
-- [ ] Streak atual, melhor sequência e últimos sete dias.
-- [ ] Taxa de conclusão por atividades diferentes realizadas sobre o total da categoria.
-- [ ] Média diária calculada sobre todos os dias do período selecionado.
-- [ ] Filtros Todas, Trabalho, Saúde, Estudos e Lazer atualizam ranking, histórico e classificação.
-- [ ] Marcar a primeira atividade do dia inicia/continua a sequência; desmarcar atualiza o contador.
-- [ ] Dia sem atividade interrompe a sequência; atividade pulada não conta.
+- [ ] Cinco módulos JavaScript presentes e carregados na ordem correta.
+- [ ] Versão V7.24 no meta, cabeçalho, rodapé, ajuda e metadados do backup.
+- [ ] Cache-busting atualizado para CSS e JavaScript.
+- [ ] Sintaxe de todos os módulos válida.
+- [ ] 97 atividades cadastradas e IDs essenciais preservados.
+- [ ] Contagens das áreas: Trabalho (35), Vida pessoal (40) e Pendências (variáveis) (27).
+- [ ] As atividades compartilhadas (“Ambos”) aparecem tanto em Trabalho quanto em Vida pessoal.
+- [ ] O card “Verificar atualizações dos jogos” abre o ChatGPT a partir da lista pessoal.
+- [ ] Chaves históricas do armazenamento local preservadas.
+- [ ] Validação do backup e compatibilidade com arquivos anteriores.
+- [ ] Histórico, ranking, relatórios, streak e filtros preservados.
 
 ## Testes manuais de regressão
 - [ ] Abrir a página no desktop e no celular.
-- [ ] Escolher Geral, Trabalho e Vida pessoal.
+- [ ] Conferir os contadores antes de entrar em uma área.
+- [ ] Abrir Trabalho e confirmar a lista e os cards.
+- [ ] Abrir Vida pessoal e confirmar a lista e o card de atualizações dos jogos.
+- [ ] Abrir Pendências (variáveis) e confirmar as 27 atividades.
+- [ ] Abrir Geral e confirmar que reúne as três áreas.
 - [ ] Pesquisar, filtrar e limpar filtros.
 - [ ] Marcar, desmarcar, pular e retomar atividades.
-- [ ] Recarregar e confirmar persistência das marcações.
-- [ ] Alternar tema claro/escuro e recarregar.
-- [ ] Concluir atividades visíveis.
-- [ ] Abrir e conferir o relatório semanal.
-- [ ] Abrir o banco de atividades e alternar ranking, histórico e classificação.
-- [ ] Alternar período de 7, 30, 90 dias e todo o histórico e conferir a atualização dos indicadores.
-- [ ] Comparar a taxa com o número de atividades únicas realizadas e a média com o total de conclusões dividido pelos dias do período.
-- [ ] Exportar backup JSON e conferir marcações, preferências, ocorrências e arquivadas.
-- [ ] Restaurar backup recém-exportado após confirmação.
-- [ ] Restaurar backup antigo sem campos de ocorrências/arquivadas.
-- [ ] Tentar importar JSON inválido e confirmar que nenhum dado é alterado.
-- [ ] Exportar resumo TXT.
-- [ ] Console sem erros e arquivos CSS/JS com HTTP 200.
-- [ ] Confirmar publicação no GitHub Pages.
+- [ ] Recarregar e confirmar a persistência das marcações.
+- [ ] Exportar backup JSON antes de qualquer teste de restauração.
+- [ ] Confirmar que o console não apresenta erros e que CSS/JS carregam com HTTP 200.
+- [ ] Confirmar a versão publicada no GitHub Pages.
 
-## Dados
-Não limpar o armazenamento local durante testes de regressão. Se necessário, exportar backup antes de qualquer teste destrutivo.
+## Proteção dos dados
+Não limpar o armazenamento local durante testes. Se necessário, exportar primeiro um backup JSON. A correção do código não deve apagar as atividades nem as marcações salvas no navegador.
