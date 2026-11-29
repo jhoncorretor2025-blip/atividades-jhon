@@ -42,13 +42,18 @@ const scriptPaths = [
 ];
 const scriptPositions = scriptPaths.map(p=>html.indexOf(p));
 const orderedScripts = scriptPositions.every((p,i)=>p>=0&&(i===0||p>scriptPositions[i-1]));
-const hasCacheVersion = p => new RegExp(p.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'\\\\?v=\\\\d+').test(html);
+const hasCacheVersion = p => {
+  const marker = p+'?v=';
+  const position = html.indexOf(marker);
+  if(position<0)return false;
+  return /^\d+/.test(html.slice(position+p.length+3));
+};
 const checks = [
   ['cinco módulos JavaScript existem', modules.every(([name])=>fs.existsSync(path.join(root,name)))],
   ['app.js antigo removido da estrutura', !fs.existsSync(path.join(root,'assets/js/app.js'))],
   ['scripts carregados na ordem correta', orderedScripts],
   ['versão atual no meta e no cabeçalho', !!version && html.includes('aria-label="Versão atual '+version+'">'+version+'</span>')],
-  ['cache-busting atual em CSS e nos cinco módulos', scriptPaths.every(hasCacheVersion) && /assets\\/css\\/app\\.css\\?v=\\d+/.test(html)],
+  ['cache-busting atual em CSS e nos cinco módulos', scriptPaths.every(hasCacheVersion) && hasCacheVersion('./assets/css/app.css')],
   ['rodapé informa a versão atual', html.includes(version+' · As classificações de esforço ficam salvas neste navegador.')],
   ['redirecionamento antigo continua compatível', legacy.includes('index.html?v=3.9') && legacy.includes('V3.9')],
   ['ajuda e backup informam a versão atual', dashboard.includes('Versão: '+version+'.') && backup.includes('appVersion:"'+version+'"')],
