@@ -1,44 +1,47 @@
-# Atividades do Jhon — arquitetura V3.9
+# Atividades do Jhon — arquitetura V7.24
 
 ## Estrutura do repositório
-- `index.html`: entrada do GitHub Pages.
+- `index.html`: entrada do GitHub Pages, seleção das áreas e interface.
 - `teste.html`: redirecionamento compatível com endereço antigo.
 - `assets/css/app.css`: estilos, temas e responsividade.
-- `assets/js/tasks.js`: catálogo de atividades e contagens por área.
-- `assets/js/storage.js`: estado diário, preferências e persistência local.
+- `assets/js/tasks.js`: catálogo das 97 atividades e contagens por área.
+- `assets/js/storage.js`: estado diário, preferências, datas, pausas e persistência local.
 - `assets/js/backup.js`: exportação e restauração do backup JSON.
-- `assets/js/dashboard.js`: interface, filtros, marcações, relatórios, streak e ações do painel.
+- `assets/js/dashboard.js`: interface, filtros, marcações, relatórios, streak e ações.
 - `assets/js/analytics.js`: ocorrências, ranking, histórico e classificação.
-- `tests/validar-atividades.js`: validação estática e de sintaxe.
+- `tests/validar-atividades.js`: validação estática, de sintaxe e de integridade das áreas.
 - `.github/workflows/validar-atividades.yml`: execução automática da validação.
 - `docs/`: documentação e roteiro de testes.
 
+## As três áreas
+O catálogo possui 97 atividades distintas:
+- **Trabalho:** 35 atividades (inclui as compartilhadas com a área pessoal).
+- **Vida pessoal:** 40 atividades (inclui as atividades marcadas como “Ambos”).
+- **Pendências (variáveis):** 27 atividades.
+
+As áreas são filtros independentes. A área “Geral” reúne todas as atividades. As atividades compartilhadas (“Ambos”) aparecem em Trabalho e Vida pessoal, portanto os totais dessas duas áreas não devem ser somados como se fossem categorias exclusivas.
+
 ## Ordem de carregamento
-Os scripts usam JavaScript clássico com atributo `defer`, mantendo a ordem no HTML:
+Os scripts usam JavaScript clássico com atributo `defer`, mantendo a ordem:
 1. `tasks.js`
 2. `storage.js`
 3. `backup.js`
-4. `dashboard.js`
-5. `analytics.js`
+4. `analytics.js`
+5. `sync.js` (opcional)
+6. `dashboard.js`
+7. `google-sync.js` (opcional)
 
-Essa ordem mantém as declarações compartilhadas disponíveis para os módulos seguintes. O painel e a análise continuam usando as mesmas entidades globais compatíveis com a estrutura anterior.
+Essa ordem mantém as declarações compartilhadas disponíveis para os módulos seguintes.
 
-## Contador de dias consecutivos
-O streak usa os registros diários já existentes no `localStorage`. Um dia é válido quando há pelo menos uma atividade concluída; atividades puladas não contam. A sequência atual considera hoje ou, se ainda não houve atividade hoje, ontem. O recorde é calculado sobre todo o histórico local disponível. Nenhuma chave de armazenamento é alterada.
+## Persistência, backup e sincronização
+As marcações diárias, atividades puladas/adiadas, preferências, pausas e configurações de datas continuam usando as chaves históricas do `localStorage`, incluindo `atividades-jhon:AAAA-MM-DD`, `atividades-jhon:skipped:AAAA-MM-DD` e `atividades-jhon:preferences`. Não existe limpeza automática do armazenamento local.
 
+O backup mantém `schema: atividades-jhon-backup` e `schemaVersion: 1`, preservando compatibilidade com arquivos anteriores. A exportação inclui tarefas, marcações, preferências e histórico disponível; a restauração valida estrutura e IDs antes de substituir marcações.
 
-## Indicadores e filtros das estatísticas
-A taxa de conclusão do período mede a cobertura do catálogo: quantidade de atividades diferentes concluídas pelo menos uma vez dividida pelo total de atividades da categoria selecionada. A média diária divide todas as conclusões registradas no período (incluindo repetições em dias distintos) pelo número de dias do período. Em “Todo o histórico”, o divisor vai da primeira conclusão registrada até hoje, inclusive.
+Supabase e Google Planilhas são opções de sincronização e só funcionam quando configuradas pelo usuário. O armazenamento local permanece ativo. O backup JSON manual continua recomendado antes de operações importantes.
 
-Filtros rápidos: Trabalho agrupa ADM, Comercial, Ambos e Trabalho pessoal; Saúde reúne vitaminas/suplementos, academia, higiene do sono e creatina; Estudos reúne Estudos e IA e DroidManiacos; Lazer reúne a área Lazer. “Todas” inclui também as demais atividades do catálogo. Os filtros afetam ranking, histórico e classificação, e podem ser combinados com o período escolhido.
-
-## Dados e compatibilidade
-Foram preservadas as chaves `atividades-jhon:AAAA-MM-DD`, `atividades-jhon:skipped:AAAA-MM-DD` e `atividades-jhon:preferences`, além dos identificadores das 51 atividades. Não há migração nem limpeza automática de dados locais.
-
-O backup mantém `schema: atividades-jhon-backup` e `schemaVersion: 1`. A exportação inclui marcações do dia, preferências, histórico de ocorrências e atividades arquivadas. A restauração aceita backups anteriores sem os campos opcionais de histórico, valida IDs e limita o arquivo a 2 MB.
-
-## Privacidade
-Os dados ficam no `localStorage` do navegador e do dispositivo. Não existe sincronização automática nem envio para servidor. O backup JSON é manual e deve ser guardado em local seguro.
+## Segurança de dados
+Não limpar os dados do navegador durante testes de regressão. Antes de qualquer teste de importação/restauração, exportar um backup. As alterações no catálogo e no código não devem apagar o histórico local.
 
 ## Versão
-Versão atual: **V3.9**. A versão adiciona indicadores de aproveitamento por período e filtros por categoria às estatísticas.
+Versão atual: **V7.24**. Esta revisão corrige a validação automatizada, atualiza o cache dos arquivos publicados e mantém as três áreas e o card de atualização dos jogos.
