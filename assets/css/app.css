@@ -692,15 +692,3 @@ body[data-theme="dark"] .avoided-tag{background:#49301c;color:#ffd09d;border-col
  .avoiding-task button{width:100%;min-height:42px}
  .avoiding-panel-head{flex-direction:column}
 }
-
-
-/* V7.20 — atalho para consultar atualizações dos jogos no ChatGPT. */
-.game-updates-panel{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:12px 0 16px;padding:16px 18px;border:1px solid #c9dcff;border-radius:16px;background:linear-gradient(120deg,#eef5ff,#fff)}
-.game-updates-panel[hidden]{display:none!important}.game-updates-copy{min-width:0}.game-updates-copy h3{margin:4px 0;color:var(--ink);font-size:17px}.game-updates-copy p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.5}.game-updates-link{flex:0 0 auto;text-decoration:none;text-align:center}
-body[data-theme="dark"] .game-updates-panel{background:linear-gradient(120deg,#1b2b46,#202d43);border-color:#344968}
-@media(max-width:650px){.game-updates-panel{align-items:stretch;flex-direction:column;gap:10px;padding:13px}.game-updates-link{width:100%;box-sizing:border-box}}
-
-
-/* V7.21 — visibilidade do atalho controlada pela área ativa, sem depender do atributo hidden. */
-#activityWorkspace:not([data-mode="personal"]) .game-updates-panel{display:none!important}
-#activityWorkspace[data-mode="personal"] .game-updates-panel{display:flex}
