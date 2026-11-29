@@ -15,7 +15,9 @@ const analytics = read('assets/js/analytics.js');
 const css = read('assets/css/app.css');
 const structure = read('docs/architecture/estrutura.md');
 const tests = read('docs/testing/testes.md');
-const version = html.match(/<meta name="delta-version" content="(V\\d+\\.\\d+)">/)?.[1] || '';
+const versionMarker = '<meta name="delta-version" content="';
+const versionStart = html.indexOf(versionMarker);
+const version = versionStart<0?'':html.slice(versionStart+versionMarker.length,html.indexOf('"',versionStart+versionMarker.length));
 const modules = [
   ['assets/js/tasks.js', tasks],
   ['assets/js/storage.js', storage],
@@ -27,8 +29,8 @@ const syntax = modules.map(([name,source]) => {
   try { new vm.Script(source,{filename:name}); return true; }
   catch(error) { console.error('Erro de sintaxe em '+name+':',error.message); return false; }
 });
-const taskRows = tasks.split(/\\r?\\n/).filter(line=>/^\\s*\\{id:"[^"]+"/.test(line));
-const areaOf = line => line.match(/area:"([^"]+)"/)?.[1] || '';
+const taskRows = tasks.split('\n').filter(line=>line.trimStart().startsWith('{id:"'));
+const areaOf = line => {const marker='area:"';const start=line.indexOf(marker);return start<0?'':line.slice(start+marker.length).split('"')[0]};
 const workAreas = ['ADM','Comercial','Ambos'];
 const workCount = taskRows.filter(line=>workAreas.includes(areaOf(line))).length;
 const pendingCount = taskRows.filter(line=>areaOf(line)==='Pendências (variáveis)').length;
@@ -52,7 +54,7 @@ const checks = [
   ['cinco módulos JavaScript existem', modules.every(([name])=>fs.existsSync(path.join(root,name)))],
   ['app.js antigo removido da estrutura', !fs.existsSync(path.join(root,'assets/js/app.js'))],
   ['scripts carregados na ordem correta', orderedScripts],
-  ['versão atual no meta e no cabeçalho', !!version && html.includes('aria-label="Versão atual '+version+'">'+version+'</span>')],
+  ['versão atual no meta e no cabeçalho', !!version && html.includes('aria-label="Versão atual '+version+'"> '+version+'</span>')],
   ['cache-busting atual em CSS e nos cinco módulos', scriptPaths.every(hasCacheVersion) && hasCacheVersion('./assets/css/app.css')],
   ['rodapé informa a versão atual', html.includes(version+' · As classificações de esforço ficam salvas neste navegador.')],
   ['redirecionamento antigo continua compatível', legacy.includes('index.html?v=3.9') && legacy.includes('V3.9')],
