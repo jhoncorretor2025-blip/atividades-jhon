@@ -4,15 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2563eb">
-<meta name="delta-version" content="V7.23">
-<title>Atividades do Jhon · Delta | V7.23</title>
-<link rel="stylesheet" href="./assets/css/app.css?v=28">
+<meta name="delta-version" content="V7.24">
+<title>Atividades do Jhon · Delta | V7.24</title>
+<link rel="stylesheet" href="./assets/css/app.css?v=29">
 </head>
 <body>
-<header><div class="head"><a class="brand home-brand" id="homeLink" href="#modeChooser" aria-label="Voltar ao início do site"><div class="logo">✅</div><div><div class="eyebrow">Rotina pessoal · Delta</div><h1>Minhas atividades <span class="version-pill" aria-label="Versão atual V7.23"> V7.23</span></h1></div></a><div class="head-actions"><button class="btn" id="resetBtn" type="button">↻ Reiniciar dia</button><button class="btn primary" id="exportBtn" type="button">⇩ Exportar resumo</button><button class="btn" id="themeBtn" type="button" aria-pressed="false">🌙 Tema escuro</button></div></div></header>
+<header><div class="head"><a class="brand home-brand" id="homeLink" href="#modeChooser" aria-label="Voltar ao início do site"><div class="logo">✅</div><div><div class="eyebrow">Rotina pessoal · Delta</div><h1>Minhas atividades <span class="version-pill" aria-label="Versão atual V7.24"> V7.24</span></h1></div></a><div class="head-actions"><button class="btn" id="resetBtn" type="button">↻ Reiniciar dia</button><button class="btn primary" id="exportBtn" type="button">⇩ Exportar resumo</button><button class="btn" id="themeBtn" type="button" aria-pressed="false">🌙 Tema escuro</button></div></div></header>
 <main>
 <div class="intro"><div><h2>Trabalho e rotina pessoal</h2><p>Organize as tarefas da imobiliária, seus projetos, estudos, saúde e lazer em um só lugar.</p></div><div class="date-label" id="todayLabel"></div></div>
-<section class="smart-home-panel" id="smartHomePanel" aria-label="Resumo inteligente"><div><span class="workspace-eyebrow">VISÃO INTELIGENTE</span><h3>🎯 Seu próximo passo</h3><p id="smartHomeMessage">Organizando suas prioridades de hoje...</p><strong id="smartNextTask">Carregando atividades...</strong></div><div class="smart-home-stats"><span><b id="smartPending">0</b><small>Pendentes</small></span><span><b id="smartCritical">0</b><small>Críticas</small></span><span><b id="smartProjects">0</b><small>Projetos</small></span></div><button class="toolbar-action primary" id="smartStartBtn" type="button">Começar pela próxima →</button></section>\n<section class="my-day-panel" aria-label="Painel Meu Dia">
+<section class="smart-home-panel" id="smartHomePanel" aria-label="Resumo inteligente"><div><span class="workspace-eyebrow">VISÃO INTELIGENTE</span><h3>🎯 Seu próximo passo</h3><p id="smartHomeMessage">Organizando suas prioridades de hoje...</p><strong id="smartNextTask">Carregando atividades...</strong></div><div class="smart-home-stats"><span><b id="smartPending">0</b><small>Pendentes</small></span><span><b id="smartCritical">0</b><small>Críticas</small></span><span><b id="smartProjects">0</b><small>Projetos</small></span></div><button class="toolbar-action primary" id="smartStartBtn" type="button">Começar pela próxima →</button></section>
+<section class="my-day-panel" aria-label="Painel Meu Dia">
  <div class="my-day-heading">
   <div><span class="workspace-eyebrow">PAINEL DIÁRIO</span><h3>☀️ Meu dia</h3><p id="myDayMessage">Veja como está sua rotina hoje.</p></div>
   <span class="my-day-total"><strong id="myDayTotal">0</strong><small>atividades</small></span>
@@ -68,8 +69,11 @@
  <div class="data-actions-group">
   <div class="data-actions-heading"><span class="data-actions-icon">⚙️</span><div><strong>Preferências e ajuda</strong><small>Orientações e aparência do sistema</small></div></div>
   <div class="data-actions-buttons">
-   <button class="toolbar-action" id="helpBtn" type="button">ⓘ Ajuda e diagnóstico</button>\n   <button class="toolbar-action" id="openSyncSettings" type="button">☁️ Supabase (opcional)</button>\n   <button class="toolbar-action" id="openGoogleSyncSettings" type="button">📊 Google Planilhas automático</button>
-   <button class="toolbar-action" id="prefsBtn" type="button">↺ Restaurar preferências</button>\n   <button class="toolbar-action" id="openCentralSettings" type="button">⚙️ Configurações</button>
+   <button class="toolbar-action" id="helpBtn" type="button">ⓘ Ajuda e diagnóstico</button>
+   <button class="toolbar-action" id="openSyncSettings" type="button">☁️ Supabase (opcional)</button>
+   <button class="toolbar-action" id="openGoogleSyncSettings" type="button">📊 Google Planilhas automático</button>
+   <button class="toolbar-action" id="prefsBtn" type="button">↺ Restaurar preferências</button>
+   <button class="toolbar-action" id="openCentralSettings" type="button">⚙️ Configurações</button>
   </div>
  </div>
 </section>
@@ -98,7 +102,8 @@ using (auth.uid() = user_id)
 with check (auth.uid() = user_id);
 grant select, insert, update, delete on public.activity_sync to authenticated;</pre><p>Use uma senha forte. Nunca coloque a service_role key no navegador. O primeiro envio e a primeira restauração são manuais para evitar sobrescrever dados sem sua autorização.</p><p><a href="https://supabase.com/dashboard" target="_blank" rel="noopener noreferrer">Abrir Supabase Dashboard ↗</a></p></details>
  </div>
-</section>\n<section class="sync-settings" id="googleSyncSettings" hidden aria-label="Sincronização Google Planilhas">
+</section>
+<section class="sync-settings" id="googleSyncSettings" hidden aria-label="Sincronização Google Planilhas">
  <div class="settings-head"><div><span class="workspace-eyebrow">SINCRONIZAÇÃO AUTOMÁTICA</span><h3>📊 Google Planilhas</h3><p>Use a mesma base de dados no celular e no computador. As alterações são enviadas automaticamente e os outros dispositivos verificam novidades a cada 20 segundos.</p></div><button class="toolbar-action" id="closeGoogleSyncSettings" type="button">✕ Fechar</button></div>
  <div class="sync-status" id="googleSyncStatus" role="status" aria-live="polite">Ainda não conectado. Seus dados continuam salvos neste dispositivo.</div>
  <div class="sync-form">
@@ -207,7 +212,8 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
   <p id="roundMessage">Concluir, pular ou adiar cada card conta como uma etapa da volta.</p>
  </div>
 </section>
-<div class="quick-filters" role="group" aria-label="Filtros rápidos"><button type="button" class="quick-filter active" data-quick="all">Tudo</button><button type="button" class="quick-filter" data-quick="pending">Pendentes</button><button type="button" class="quick-filter" data-quick="attention">Atenção</button><button type="button" class="quick-filter" data-quick="critical">Críticas</button><button type="button" class="quick-filter" data-quick="done">Concluídas</button><button type="button" class="quick-filter" data-quick="projects">Projetos</button><button type="button" class="quick-filter" data-quick="avoided">🧱 Estou adiando</button><button type="button" class="quick-filter" data-quick="mobile">📱 Modo celular</button></div>\n
+<div class="quick-filters" role="group" aria-label="Filtros rápidos"><button type="button" class="quick-filter active" data-quick="all">Tudo</button><button type="button" class="quick-filter" data-quick="pending">Pendentes</button><button type="button" class="quick-filter" data-quick="attention">Atenção</button><button type="button" class="quick-filter" data-quick="critical">Críticas</button><button type="button" class="quick-filter" data-quick="done">Concluídas</button><button type="button" class="quick-filter" data-quick="projects">Projetos</button><button type="button" class="quick-filter" data-quick="avoided">🧱 Estou adiando</button><button type="button" class="quick-filter" data-quick="mobile">📱 Modo celular</button></div>
+
 <div class="mobile-mode-notice" id="mobileModeNotice" hidden>📱 <strong>Modo celular ativo.</strong> Mostrando somente atividades que podem ser feitas ou acompanhadas pelo telefone. Os cards ficam em uma coluna, com alvos de toque maiores. <strong id="mobileModeCount">0 atividades disponíveis</strong>. As tarefas com tempo estimado menor aparecem primeiro.</div>
 <section class="avoiding-panel" id="avoidingTasksPanel" hidden aria-live="polite">
  <div class="avoiding-panel-head"><div><span class="workspace-eyebrow">DESBLOQUEAR O QUE ESTÁ PARADO</span><h3>🧱 Tarefas que estou adiando</h3><p>Quando uma tarefa é adiada duas vezes ou mais, ela aparece aqui. Escolha um primeiro passo de apenas 5 minutos.</p></div><span class="avoiding-panel-count">Comece pequeno</span></div>
@@ -229,7 +235,7 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
 <div class="section-head"><h3 id="taskListTitle">📋 Sua lista de atividades</h3><span class="count" id="resultCount">0 atividades</span></div>
 <div class="grid" id="taskGrid" aria-live="polite"></div>
 </main>
-<footer><span>Atividades Jhon · Delta Imóveis</span><span>V7.23 · As classificações de esforço ficam salvas neste navegador.</span></footer>
+<footer><span>Atividades Jhon · Delta Imóveis</span><span>V7.24 · As classificações de esforço ficam salvas neste navegador.</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 <script>
@@ -261,11 +267,13 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
 })();
 </script>
 
-<script src="./assets/js/tasks.js?v=39" defer></script>
-<script src="./assets/js/storage.js?v=25" defer></script>
-<script src="./assets/js/backup.js?v=22" defer></script>
-<script src="./assets/js/analytics.js?v=20" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>\n<script src="./assets/js/sync.js?v=20" defer></script>\n<script src="./assets/js/dashboard.js?v=35" defer></script>
-<script src="./assets/js/google-sync.js?v=2" defer></script>
+<script src="./assets/js/tasks.js?v=40" defer></script>
+<script src="./assets/js/storage.js?v=26" defer></script>
+<script src="./assets/js/backup.js?v=23" defer></script>
+<script src="./assets/js/analytics.js?v=21" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="./assets/js/sync.js?v=21" defer></script>
+<script src="./assets/js/dashboard.js?v=36" defer></script>
+<script src="./assets/js/google-sync.js?v=3" defer></script>
 </body>
 </html>
