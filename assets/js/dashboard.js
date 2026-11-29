@@ -435,6 +435,8 @@ function chooseMode(mode){
  const isPending=mode==="pending";
  $("workspaceEyebrow").textContent=isGeneral?"ROTINA COMPLETA":isWork?"ROTINA PROFISSIONAL":isPending?"PENDÊNCIAS VARIÁVEIS":"ROTINA PESSOAL";
  $("workspaceTitle").textContent=isGeneral?"Todas as atividades":isWork?"Atividades de trabalho":isPending?"Pendências (variáveis)":"Vida pessoal";
+ const gameUpdatesPanel=$("gameUpdatesPanel");
+ if(gameUpdatesPanel)gameUpdatesPanel.hidden=mode!=="personal";
  $("taskListTitle").textContent=isGeneral?"🌐 Todas as atividades":isWork?"💼 Atividades de trabalho":isPending?"📋 Pendências variáveis":"🌱 Atividades da vida pessoal";
  $("areaFilter").value="all";
  $("periodFilter").value="all";
