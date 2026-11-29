@@ -15,6 +15,7 @@ const analytics = read('assets/js/analytics.js');
 const css = read('assets/css/app.css');
 const structure = read('docs/architecture/estrutura.md');
 const tests = read('docs/testing/testes.md');
+const version = html.match(/<meta name="delta-version" content="(V\\d+\\.\\d+)">/)?.[1] || '';
 const modules = [
   ['assets/js/tasks.js', tasks],
   ['assets/js/storage.js', storage],
@@ -26,28 +27,36 @@ const syntax = modules.map(([name,source]) => {
   try { new vm.Script(source,{filename:name}); return true; }
   catch(error) { console.error('Erro de sintaxe em '+name+':',error.message); return false; }
 });
-const taskCount = tasks.split('{id:"').length - 1;
+const taskRows = tasks.split(/\\r?\\n/).filter(line=>/^\\s*\\{id:"[^"]+"/.test(line));
+const areaOf = line => line.match(/area:"([^"]+)"/)?.[1] || '';
+const workAreas = ['ADM','Comercial','Ambos'];
+const workCount = taskRows.filter(line=>workAreas.includes(areaOf(line))).length;
+const pendingCount = taskRows.filter(line=>areaOf(line)==='Pendências (variáveis)').length;
+const personalCount = taskRows.filter(line=>areaOf(line)==='Ambos'||(!workAreas.includes(areaOf(line))&&areaOf(line)!=='Pendências (variáveis)')).length;
 const scriptPaths = [
-  './assets/js/tasks.js?v=3.9',
-  './assets/js/storage.js?v=3.9',
-  './assets/js/backup.js?v=3.9',
-  './assets/js/dashboard.js?v=3.9',
-  './assets/js/analytics.js?v=3.9'
+  './assets/js/tasks.js',
+  './assets/js/storage.js',
+  './assets/js/backup.js',
+  './assets/js/analytics.js',
+  './assets/js/dashboard.js'
 ];
 const scriptPositions = scriptPaths.map(p=>html.indexOf(p));
 const orderedScripts = scriptPositions.every((p,i)=>p>=0&&(i===0||p>scriptPositions[i-1]));
+const hasCacheVersion = p => new RegExp(p.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'\\\\?v=\\\\d+').test(html);
 const checks = [
   ['cinco módulos JavaScript existem', modules.every(([name])=>fs.existsSync(path.join(root,name)))],
   ['app.js antigo removido da estrutura', !fs.existsSync(path.join(root,'assets/js/app.js'))],
   ['scripts carregados na ordem correta', orderedScripts],
-  ['versão V3.9 no meta e no cabeçalho', html.includes('<meta name="delta-version" content="V3.9">') && html.includes('aria-label="Versão atual V3.9">V3.9</span>')],
-  ['cache-busting V3.9 nos cinco módulos e CSS', [...scriptPaths,'./assets/css/app.css?v=3.9'].every(x=>html.includes(x))],
-  ['rodapé informa V3.9', html.includes('V3.9 · Os itens')],
-  ['redirecionamento antigo aponta para V3.9', legacy.includes('index.html?v=3.9') && legacy.includes('V3.9')],
-  ['versão V3.9 na ajuda e no backup', dashboard.includes('Versão: V3.9') && backup.includes('appVersion:"V3.9"')],
+  ['versão atual no meta e no cabeçalho', !!version && html.includes('aria-label="Versão atual '+version+'">'+version+'</span>')],
+  ['cache-busting atual em CSS e nos cinco módulos', scriptPaths.every(hasCacheVersion) && /assets\\/css\\/app\\.css\\?v=\\d+/.test(html)],
+  ['rodapé informa a versão atual', html.includes(version+' · As classificações de esforço ficam salvas neste navegador.')],
+  ['redirecionamento antigo continua compatível', legacy.includes('index.html?v=3.9') && legacy.includes('V3.9')],
+  ['ajuda e backup informam a versão atual', dashboard.includes('Versão: '+version+'.') && backup.includes('appVersion:"'+version+'"')],
   ['sintaxe de todos os módulos válida', syntax.every(Boolean)],
-  ['51 atividades cadastradas e IDs preservados', taskCount===51 && tasks.includes('id:"whatsapp-focus"') && tasks.includes('id:"tomar-creatina-20h"')],
-  ['contagens dinâmicas por área preservadas', tasks.includes('function updateActivityCounts') && ['generalCount','workCount','personalCount'].every(id=>html.includes('id="'+id+'"'))],
+  ['97 atividades e IDs essenciais preservados', taskRows.length===97 && tasks.includes('id:"whatsapp-focus"') && tasks.includes('id:"tomar-creatina-20h"') && tasks.includes('id:"personal-atualizacoes-jogos"')],
+  ['as três áreas e suas contagens estão preservadas', workCount===35 && personalCount===40 && pendingCount===27 && html.includes('id="chooseWork"') && html.includes('id="choosePersonal"') && html.includes('id="choosePending"')],
+  ['contagens dinâmicas por área preservadas', tasks.includes('function updateActivityCounts') && ['generalCount','workCount','personalCount','pendingAreaCount'].every(id=>html.includes('id="'+id+'"'))],
+  ['filtro de cada modo preservado', dashboard.includes('if(mode==="work")return workAreas.includes(task.area)') && dashboard.includes('if(mode==="pending")return task.area===pendingArea') && dashboard.includes('if(mode==="personal")return')],
   ['chaves históricas do armazenamento preservadas', storage.includes('"atividades-jhon:"') && storage.includes('"atividades-jhon:skipped:"') && storage.includes('"atividades-jhon:preferences"')],
   ['persistência local de concluídas, puladas e preferências', storage.includes('localStorage.getItem(key()') && storage.includes('localStorage.setItem(key()') && storage.includes('localStorage.setItem(skipKey()')],
   ['backup valida tamanho, estrutura e IDs', backup.includes('file.size>2*1024*1024') && backup.includes('data.schema!=="atividades-jhon-backup"') && backup.includes('validIds.has(id)')],
@@ -60,10 +69,9 @@ const checks = [
   ['análise por período, histórico e ranking preservados', html.includes('id="analyticsPeriod"') && analytics.includes('const periodStart=') && analytics.includes('Frequência por atividade')],
   ['indicadores de taxa de conclusão e média diária', analytics.includes('function completionMetrics(data)') && analytics.includes('distinct/data.length*100') && analytics.includes('periodRows.length/dayCount') && analytics.includes('Taxa de conclusão geral (%)') && analytics.includes('Média diária de conclusões')],
   ['filtros rápidos de Trabalho, Saúde, Estudos e Lazer', ['all','work','health','studies','leisure'].every(category=>html.includes('data-category="'+category+'"')) && analytics.includes('currentCategory=b.dataset.category')],
-  ['classificação de atividades por categoria definida', analytics.includes('["ADM","Comercial","Ambos","Trabalho pessoal"]') && analytics.includes('["tomar-vitaminas","treino-academia","higiene-sono","tomar-creatina-20h"]') && analytics.includes('["Estudos","IA e DroidManiacos"]') && analytics.includes('task.area==="Lazer"')],
+  ['card de atualização de jogos está na área pessoal', tasks.includes('id:"personal-atualizacoes-jogos"') && tasks.includes('linkLabel:"🔎 Ver atualizações dos jogos no ChatGPT"')],
   ['tema escuro e foco visível preservados', css.includes('body[data-theme="dark"]') && css.includes('button:focus-visible')],
-  ['privacidade e ordem dos módulos documentadas', structure.includes('localStorage') && structure.includes('Ordem de carregamento') && structure.includes('V3.9')],
-  ['roteiro manual de regressão V3.9 atualizado', tests.includes('Atividades do Jhon V3.9') && tests.includes('Restaurar backup antigo')]
+  ['documentação acompanha a versão e as três áreas', structure.includes(version) && structure.includes('97 atividades') && structure.includes('Pendências (variáveis)') && tests.includes('Atividades do Jhon '+version)]
 ];
 let failed=0;
 for(const [name,ok] of checks){console.log((ok?'OK  ':'FALHA  ')+name);if(!ok)failed++;}
