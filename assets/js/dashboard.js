@@ -1,4 +1,4 @@
-/* V5.8 — painel Meu Dia e cards compactos com descrições expansíveis. */
+/* V5.9 — ordenação personalizada dos cards finais da Vida pessoal. */
 function applyPrefs(){document.body.dataset.theme=prefs.theme==="dark"?"dark":"light";$("themeBtn").textContent=prefs.theme==="dark"?"☀️ Tema claro":"🌙 Tema escuro";$("themeBtn").setAttribute("aria-pressed",String(prefs.theme==="dark"))}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function tags(t){
@@ -48,6 +48,17 @@ function filtered(){
   if(aLater)return deferredOrder.get(a.id)-deferredOrder.get(b.id);
   return 0;
  });
+ // Na Vida pessoal, mantém estas atividades no final e na ordem definida pelo usuário.
+ if(currentMode==="personal"){
+  const personalLastOrder=["usar-codex","estudar-20-min","treino-academia","explorar-ias","rever-projetos-google-studio","manutencao-moto","criar-peca-3d"];
+  const personalLastRank=new Map(personalLastOrder.map((id,index)=>[id,index]));
+  movable.sort((a,b)=>{
+   const aLast=personalLastRank.has(a.id),bLast=personalLastRank.has(b.id);
+   if(aLast!==bLast)return aLast?1:-1;
+   if(aLast)return personalLastRank.get(a.id)-personalLastRank.get(b.id);
+   return 0;
+  });
+ }
  const result=movable;
  if(quick==="mobile")result.sort((a,b)=>(Number(taskTimeEstimates[a.id])||Infinity)-(Number(taskTimeEstimates[b.id])||Infinity));
  fixed.forEach(t=>result.splice(Math.max(0,Math.min(result.length,t.fixedPosition-1)),0,t));
