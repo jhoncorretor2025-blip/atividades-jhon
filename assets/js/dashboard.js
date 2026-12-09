@@ -50,6 +50,15 @@ function filtered(){
  });
  // Na Vida pessoal, mantém estas atividades no final e na ordem definida pelo usuário.
  if(currentMode==="personal"){
+  // Destaques da Vida pessoal: postagem no início e Muse na quarta posição.
+  const moveToPosition=(id,position)=>{
+   const index=movable.findIndex(task=>task.id===id);
+   if(index<0)return;
+   const [task]=movable.splice(index,1);
+   movable.splice(Math.min(position,movable.length),0,task);
+  };
+  moveToPosition("postar-status-pessoal",0);
+  moveToPosition("ver-feed-muse",3);
   const personalLastOrder=["usar-codex","estudar-20-min","treino-academia","explorar-ias","rever-projetos-google-studio","manutencao-moto","criar-peca-3d"];
   const personalLastRank=new Map(personalLastOrder.map((id,index)=>[id,index]));
   movable.sort((a,b)=>{
