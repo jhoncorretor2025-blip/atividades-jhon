@@ -59,7 +59,7 @@ function filtered(){
   };
   moveToPosition("postar-status-pessoal",0);
   moveToPosition("ver-feed-muse",3);
-  const personalLastOrder=["usar-codex","estudar-20-min","treino-academia","explorar-ias","rever-projetos-google-studio","manutencao-moto","criar-peca-3d"];
+  const personalLastOrder=["usar-codex","estudar-20-min","treino-academia","explorar-ias","rever-projetos-google-studio","manutencao-moto","criar-peca-3d","higiene-sono","organizacao-financeira","deixar-seguir-auto"];
   const personalLastRank=new Map(personalLastOrder.map((id,index)=>[id,index]));
   movable.sort((a,b)=>{
    const aLast=personalLastRank.has(a.id),bLast=personalLastRank.has(b.id);
