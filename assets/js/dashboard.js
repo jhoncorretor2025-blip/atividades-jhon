@@ -36,6 +36,8 @@ function filtered(){
  });
  const fixed=matching.filter(t=>Number.isInteger(t.fixedPosition)).sort((a,b)=>a.fixedPosition-b.fixedPosition);
  const ordered=matching.filter(t=>!Number.isInteger(t.fixedPosition));
+ const priorityRank=t=>(t.critical||t.priority==="Crítica")?0:t.urgent?1:t.attention?2:3;
+ ordered.sort((a,b)=>priorityRank(a)-priorityRank(b)||(Number(taskTimeEstimates[a.id])||999999)-(Number(taskTimeEstimates[b.id])||999999)||String(a.title).localeCompare(String(b.title),"pt-BR"));
  fixed.forEach(t=>ordered.splice(Math.max(0,Math.min(ordered.length,t.fixedPosition-1)),0,t));
  // Atribui o número uma única vez, antes de mover adiadas para o fim.
  // Assim o cartão mantém seu número original durante toda a volta.
@@ -272,7 +274,7 @@ function render(){
  refreshArchiveManager();
  $("resultCount").textContent=list.length+" "+(list.length===1?"atividade":"atividades");
  const bulkButton=$("completeVisibleBtn");if(bulkButton){const bulkCount=list.filter(t=>!done.has(t.id)&&!skipped.has(t.id)).length;bulkButton.textContent="✓ Concluir "+bulkCount+" visíveis";bulkButton.disabled=bulkCount===0;bulkButton.setAttribute("aria-label","Concluir "+bulkCount+" atividades visíveis");}
- const countNote=$("countExplanation");if(countNote){const registered=tasks.length,areaCount=scope.length,available=tasks.filter(t=>isTaskInMode(t,currentMode)&&!isTaskArchived(t)&&!isTaskPaused(t)&&isTaskVisibleToday(t)).length;countNote.textContent=registered+" cadastradas no catálogo · "+areaCount+" elegíveis nesta área hoje · "+list.length+" exibidas após os filtros. "+Math.max(0,areaCount-list.length)+" ficam ocultas pelos filtros atuais. A diferença entre o catálogo e a área inclui outras áreas, itens arquivados/pausados e atividades fora da programação de hoje."; }
+ const countNote=$("countExplanation");if(countNote){const catalog=tasks.length,active=tasks.filter(t=>!isTaskArchived(t)).length,areaCount=scope.length,doneCount=scope.filter(t=>done.has(t.id)).length,skipCount=scope.filter(t=>skipped.has(t.id)).length;countNote.textContent="Catálogo: "+catalog+" atividades cadastradas ("+active+" não arquivadas). Nesta área: "+areaCount+" elegíveis hoje, sendo "+doneCount+" concluídas, "+skipCount+" puladas e "+Math.max(0,areaCount-doneCount-skipCount)+" pendentes. Lista: "+list.length+" após filtros. As contagens de áreas podem se sobrepor porque atividades marcadas como “Ambos” entram em mais de uma área."; }
  grid.innerHTML=list.length?list.map((t,index)=>{
   const number=String(index+1);
   const isDone=done.has(t.id), isSkipped=skipped.has(t.id), isDeferred=deferred.has(t.id);
@@ -285,6 +287,7 @@ function render(){
    (t.link?'<a class="task-link" href="'+escapeHtml(t.link)+'" target="_blank" rel="noopener noreferrer">'+escapeHtml(t.linkLabel||"↗ Abrir link")+"</a>": "")+(t.desc?'<details class="task-description"><summary>Ver descrição</summary><p class="task-desc">'+escapeHtml(t.desc)+'</p></details>':'')+renderPlanningControls(t)+'</details>'+renderVitaminSubtasks(t,isSkipped)+'</div>'+
    '<div class="task-actions"><input class="check" type="checkbox" aria-label="Marcar '+escapeHtml(t.title)+' como concluída" data-id="'+escapeHtml(t.id)+'" '+(isDone?'checked':'')+' '+(isSkipped?'disabled':'')+'><button class="skip-btn" type="button" data-skip="'+escapeHtml(t.id)+'" aria-label="'+(isSkipped?'Retomar':'Pular')+' '+escapeHtml(t.title)+'">'+(isSkipped?'↶ Retomar':'⏭ Pular')+'</button>'+(isDone||isSkipped?'':'<button class="defer-btn" type="button" data-defer="'+escapeHtml(t.id)+'" aria-label="Ver mais tarde: '+escapeHtml(t.title)+'">🕒 Ver mais tarde</button>')+'</div></article>';
  }).join(""):'<div class="empty"><p>Nenhuma atividade encontrada com os filtros atuais. A combinação de busca, frequência, esforço, tempo ou energia pode não ter resultados.</p><button class="toolbar-action" id="emptyClearFilters" type="button">Limpar filtros</button></div>';
+ const emptyClear=$("emptyClearFilters");if(emptyClear)emptyClear.addEventListener("click",()=>$("clearFiltersBtn").click());
  const emptyClear=$("emptyClearFilters");if(emptyClear)emptyClear.addEventListener("click",()=>$("clearFiltersBtn").click());
  grid.querySelectorAll(".task-effort-select").forEach(el=>el.addEventListener("change",()=>{const id=el.dataset.difficultyId;if(!id)return;if(el.value)taskDifficulty[id]=el.value;else delete taskDifficulty[id];saveTaskDifficulty();showToast("Classificação de esforço salva. ✅");render();}));
  grid.querySelectorAll(".task-duration-select").forEach(el=>el.addEventListener("change",()=>{const id=el.dataset.durationId;if(!id)return;if(el.value)taskTimeEstimates[id]=Number(el.value);else delete taskTimeEstimates[id];saveTaskTimeEstimates();showToast("Tempo estimado salvo. ⏱️");render();}));
@@ -458,6 +461,8 @@ function chooseMode(mode){
  currentMode=mode;
  history.pushState({activityMode:mode},"","#area="+mode);
  saveUiState();
+ history.pushState({activityMode:mode},"","#area="+mode);
+ saveUiState();
  window.quickActivityFilter="all";document.querySelectorAll("[data-quick]").forEach(item=>{item.classList.toggle("active",item.dataset.quick==="all");item.setAttribute("aria-pressed",String(item.dataset.quick==="all"));});
  $("modeChooser").hidden=true;
  $("activityWorkspace").hidden=false;
@@ -481,6 +486,8 @@ $("choosePersonal").addEventListener("click",()=>chooseMode("personal"));
  $("choosePending").addEventListener("click",()=>chooseMode("pending"));
 function goHome(){
  currentMode=null;
+ history.pushState({activityMode:null},"",location.pathname);
+ try{localStorage.removeItem("jhon-activities-ui-state-v732")}catch{}
  history.pushState({activityMode:null},"",location.pathname);
  try{localStorage.removeItem("jhon-activities-ui-state-v732")}catch{}
  $("activityWorkspace").hidden=true;
@@ -515,7 +522,7 @@ document.querySelectorAll("[data-quick]").forEach(button=>button.addEventListene
 $("smartStartBtn").addEventListener("click",()=>{const id=$("smartStartBtn").dataset.next;if(!id)return;if(!currentMode)chooseMode("general");window.quickActivityFilter="all";document.querySelectorAll("[data-quick]").forEach(item=>item.classList.toggle("active",item.dataset.quick==="all"));$("searchInput").value=tasks.find(t=>t.id===id)?.title||"";render();$("taskGrid").scrollIntoView({behavior:"smooth",block:"start"});});
 $("openSyncSettings").addEventListener("click",()=>{const p=$("syncSettings");p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:"smooth",block:"start"});});
 $("closeSyncSettings").addEventListener("click",()=>{$("syncSettings").hidden=true;});
-$("searchInput").addEventListener("input",render);
+$("searchInput").addEventListener("input",()=>{saveUiState();render();});
 ["periodFilter","difficultyFilter","availableTimeFilter","availableEnergyFilter"].forEach(id=>$(id)?.addEventListener("change",()=>{saveUiState();render();}));
 $("searchInput").addEventListener("input",()=>{saveUiState();render();});
 $("resetBtn").addEventListener("click",()=>{if(!confirm("Desmarcar todas as atividades de hoje e limpar a fila de adiadas?"))return;done.clear();skipped.clear();deferred.clear();subtaskDone={};resetTaskSequence();resetRoundStates();saveSubtaskDone();saveDone();saveSkipped();saveDeferred();render();showToast("Atividades do dia reiniciadas.")});
