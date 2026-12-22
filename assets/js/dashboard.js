@@ -274,7 +274,7 @@ function render(){
  refreshArchiveManager();
  $("resultCount").textContent=list.length+" "+(list.length===1?"atividade":"atividades");
  const bulkButton=$("completeVisibleBtn");if(bulkButton){const bulkCount=list.filter(t=>!done.has(t.id)&&!skipped.has(t.id)).length;bulkButton.textContent="✓ Concluir "+bulkCount+" visíveis";bulkButton.disabled=bulkCount===0;bulkButton.setAttribute("aria-label","Concluir "+bulkCount+" atividades visíveis");}
- const countNote=$("countExplanation");if(countNote){const catalog=tasks.length,active=tasks.filter(t=>!isTaskArchived(t)).length,areaCount=scope.length,doneCount=scope.filter(t=>done.has(t.id)).length,skipCount=scope.filter(t=>skipped.has(t.id)).length;countNote.textContent="Catálogo: "+catalog+" atividades cadastradas ("+active+" não arquivadas). Nesta área: "+areaCount+" elegíveis hoje, sendo "+doneCount+" concluídas, "+skipCount+" puladas e "+Math.max(0,areaCount-doneCount-skipCount)+" pendentes. Lista: "+list.length+" após filtros. As contagens de áreas podem se sobrepor porque atividades marcadas como “Ambos” entram em mais de uma área."; }
+ const countNote=$("countExplanation");if(countNote){const catalog=tasks.length,active=tasks.filter(t=>!isTaskArchived(t)).length,areaCount=scope.length,doneCount=scope.filter(t=>done.has(t.id)).length,skipCount=scope.filter(t=>skipped.has(t.id)).length;countNote.textContent="Catálogo geral: "+catalog+" atividades cadastradas; "+active+" não estão arquivadas. Nesta área: "+areaCount+" elegíveis hoje, com "+doneCount+" concluídas, "+skipCount+" puladas e "+Math.max(0,areaCount-doneCount-skipCount)+" pendentes. A lista mostra "+list.length+" após os filtros. A soma dos cartões de áreas pode passar do total geral porque atividades “Ambos” aparecem em Trabalho e Vida pessoal; diferenças adicionais vêm de itens arquivados, pausados ou fora da programação de hoje."; }
  grid.innerHTML=list.length?list.map((t,index)=>{
   const number=String(index+1);
   const isDone=done.has(t.id), isSkipped=skipped.has(t.id), isDeferred=deferred.has(t.id);
@@ -474,6 +474,7 @@ function chooseMode(mode){
  $("availableTimeFilter").value="all";
  $("availableEnergyFilter").value="all";
  $("searchInput").value="";
+ saveUiState();
  render();
  window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -510,6 +511,8 @@ $("clearFiltersBtn").addEventListener("click",()=>{
  $("difficultyFilter").value="all";
  $("availableTimeFilter").value="all";
  $("availableEnergyFilter").value="all";
+ saveUiState();
+ window.quickActivityFilter="all";document.querySelectorAll("[data-quick]").forEach(b=>{b.classList.toggle("active",b.dataset.quick==="all");b.setAttribute("aria-pressed",String(b.dataset.quick==="all"));});
  render();showToast("Filtros limpos.");
 });
 window.quickActivityFilter="all";
