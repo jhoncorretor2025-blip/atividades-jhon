@@ -692,3 +692,6 @@ body[data-theme="dark"] .avoided-tag{background:#49301c;color:#ffd09d;border-col
  .avoiding-task button{width:100%;min-height:42px}
  .avoiding-panel-head{flex-direction:column}
 }
+
+/* V7.31 — navegação e cartões compactos. */
+.count-explanation{margin:8px 0;color:var(--muted);font-size:11px;line-height:1.45}.task-more{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}.task-more>summary{display:inline-flex;cursor:pointer;list-style:none;color:var(--blue);font-size:11px;font-weight:850}.task-more>summary::-webkit-details-marker{display:none}.task-more[open]>summary{margin-bottom:8px}.task-more .task-planning-controls{margin-top:8px}.quick-filters{position:relative;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:3px 24px 9px 2px;mask-image:linear-gradient(to right,#000 0%,#000 88%,transparent 100%)}.quick-filters:after{content:"›";position:sticky;right:0;flex:0 0 20px;display:grid;place-items:center;margin-left:-22px;border-radius:0 12px 12px 0;background:var(--card);color:var(--ink);font-size:22px;font-weight:900;box-shadow:-7px 0 12px var(--card)}.count{margin-left:8px;white-space:nowrap}.help-panel{margin:14px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.help-content{font-size:12px;line-height:1.6;color:var(--muted)}.help-content p{margin:9px 0}
