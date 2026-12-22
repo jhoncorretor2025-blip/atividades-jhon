@@ -1,14 +1,14 @@
-# Testes — Atividades do Jhon V7.24
+# Testes — Atividades do Jhon V7.35
 
 ## Verificações automatizadas
 O workflow `.github/workflows/validar-atividades.yml` executa `node tests/validar-atividades.js` em push, pull request e execução manual.
 
 - [ ] Cinco módulos JavaScript presentes e carregados na ordem correta.
-- [ ] Versão V7.24 no meta, cabeçalho, rodapé, ajuda e metadados do backup.
+- [ ] Versão V7.35 no meta, cabeçalho, rodapé, ajuda e metadados do backup.
 - [ ] Cache-busting atualizado para CSS e JavaScript.
 - [ ] Sintaxe de todos os módulos válida.
-- [ ] 97 atividades cadastradas e IDs essenciais preservados.
-- [ ] Contagens das áreas: Trabalho (35), Vida pessoal (40) e Pendências (variáveis) (27).
+- [ ] 96 atividades cadastradas e IDs essenciais preservados.
+- [ ] Contagens das áreas: Trabalho (33), Vida pessoal (41) e Pendências (variáveis) (25).
 - [ ] As atividades compartilhadas (“Ambos”) aparecem tanto em Trabalho quanto em Vida pessoal.
 - [ ] O card “Verificar atualizações dos jogos” abre o ChatGPT a partir da lista pessoal.
 - [ ] Chaves históricas do armazenamento local preservadas.
@@ -20,7 +20,7 @@ O workflow `.github/workflows/validar-atividades.yml` executa `node tests/valida
 - [ ] Conferir os contadores antes de entrar em uma área.
 - [ ] Abrir Trabalho e confirmar a lista e os cards.
 - [ ] Abrir Vida pessoal e confirmar a lista e o card de atualizações dos jogos.
-- [ ] Abrir Pendências (variáveis) e confirmar as 27 atividades.
+- [ ] Abrir Pendências (variáveis) e confirmar as 25 atividades.
 - [ ] Abrir Geral e confirmar que reúne as três áreas.
 - [ ] Pesquisar, filtrar e limpar filtros.
 - [ ] Marcar, desmarcar, pular e retomar atividades.
