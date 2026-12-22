@@ -94,17 +94,19 @@
   const next={url,token};
   if(!validConfig(next)){status("Confira a URL /exec do Apps Script e o token gerado na configuração.");return;}
   config=next;
+  if(disconnectButton)disconnectButton.disabled=false;
   localStorage.setItem(CONFIG_KEY,JSON.stringify(config));
   dirty=false;
   pull().then(hasCloudData=>{if(!hasCloudData){dirty=true;return push();}}).then(()=>start()).catch(e=>status("Não foi possível conectar: "+e.message));
  });
  $("clearGoogleSync").addEventListener("click",()=>{
   if(!confirm("Desconectar o Google neste dispositivo? Os dados da planilha e os dados locais não serão apagados."))return;
-  localStorage.removeItem(CONFIG_KEY);config={};clearInterval(pollTimer);clearTimeout(pushTimer);
+  localStorage.removeItem(CONFIG_KEY);config={};if(disconnectButton)disconnectButton.disabled=true;clearInterval(pollTimer);clearTimeout(pushTimer);
   $("googleScriptUrl").value="";$("googleSyncToken").value="";
   status("Google desconectado neste dispositivo. Os dados locais permanecem.");
  });
  if($("googleScriptUrl"))$("googleScriptUrl").value=config.url||"";
+ const disconnectButton=$("clearGoogleSync");if(disconnectButton)disconnectButton.disabled=!validConfig(config);
  if($("googleSyncToken"))$("googleSyncToken").value=config.token||"";
  // Observa as gravações feitas pelo próprio sistema para sincronizar sem botões.
  const originalSet=Storage.prototype.setItem, originalRemove=Storage.prototype.removeItem;
