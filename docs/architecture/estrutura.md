@@ -1,10 +1,10 @@
-# Atividades do Jhon — arquitetura V7.24
+# Atividades do Jhon — arquitetura V7.35
 
 ## Estrutura do repositório
 - `index.html`: entrada do GitHub Pages, seleção das áreas e interface.
 - `teste.html`: redirecionamento compatível com endereço antigo.
 - `assets/css/app.css`: estilos, temas e responsividade.
-- `assets/js/tasks.js`: catálogo das 97 atividades e contagens por área.
+- `assets/js/tasks.js`: catálogo das 96 atividades e contagens por área.
 - `assets/js/storage.js`: estado diário, preferências, datas, pausas e persistência local.
 - `assets/js/backup.js`: exportação e restauração do backup JSON.
 - `assets/js/dashboard.js`: interface, filtros, marcações, relatórios, streak e ações.
@@ -14,10 +14,10 @@
 - `docs/`: documentação e roteiro de testes.
 
 ## As três áreas
-O catálogo possui 97 atividades distintas:
-- **Trabalho:** 35 atividades (inclui as compartilhadas com a área pessoal).
-- **Vida pessoal:** 40 atividades (inclui as atividades marcadas como “Ambos”).
-- **Pendências (variáveis):** 27 atividades.
+O catálogo possui 96 atividades distintas:
+- **Trabalho:** 33 atividades (inclui as compartilhadas com a área pessoal).
+- **Vida pessoal:** 41 atividades (inclui as atividades marcadas como “Ambos”).
+- **Pendências (variáveis):** 25 atividades.
 
 As áreas são filtros independentes. A área “Geral” reúne todas as atividades. As atividades compartilhadas (“Ambos”) aparecem em Trabalho e Vida pessoal, portanto os totais dessas duas áreas não devem ser somados como se fossem categorias exclusivas.
 
@@ -44,4 +44,4 @@ Supabase e Google Planilhas são opções de sincronização e só funcionam qua
 Não limpar os dados do navegador durante testes de regressão. Antes de qualquer teste de importação/restauração, exportar um backup. As alterações no catálogo e no código não devem apagar o histórico local.
 
 ## Versão
-Versão atual: **V7.24**. Esta revisão corrige a validação automatizada, atualiza o cache dos arquivos publicados e mantém as três áreas e o card de atualização dos jogos.
+Versão atual: **V7.35**. Esta revisão corrige a validação automatizada, atualiza o cache dos arquivos publicados e mantém as três áreas e o card de atualização dos jogos.
