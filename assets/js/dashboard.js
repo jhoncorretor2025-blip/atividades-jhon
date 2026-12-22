@@ -460,9 +460,6 @@ function restoreUiState(){try{const v=JSON.parse(localStorage.getItem("jhon-acti
 function chooseMode(mode){
  currentMode=mode;
  history.pushState({activityMode:mode},"","#area="+mode);
- saveUiState();
- history.pushState({activityMode:mode},"","#area="+mode);
- saveUiState();
  window.quickActivityFilter="all";document.querySelectorAll("[data-quick]").forEach(item=>{item.classList.toggle("active",item.dataset.quick==="all");item.setAttribute("aria-pressed",String(item.dataset.quick==="all"));});
  $("modeChooser").hidden=true;
  $("activityWorkspace").hidden=false;
@@ -486,8 +483,6 @@ $("choosePersonal").addEventListener("click",()=>chooseMode("personal"));
  $("choosePending").addEventListener("click",()=>chooseMode("pending"));
 function goHome(){
  currentMode=null;
- history.pushState({activityMode:null},"",location.pathname);
- try{localStorage.removeItem("jhon-activities-ui-state-v732")}catch{}
  history.pushState({activityMode:null},"",location.pathname);
  try{localStorage.removeItem("jhon-activities-ui-state-v732")}catch{}
  $("activityWorkspace").hidden=true;
@@ -518,7 +513,7 @@ $("clearFiltersBtn").addEventListener("click",()=>{
  render();showToast("Filtros limpos.");
 });
 window.quickActivityFilter="all";
-document.querySelectorAll("[data-quick]").forEach(button=>button.addEventListener("click",()=>{window.quickActivityFilter=button.dataset.quick;saveUiState();document.querySelectorAll("[data-quick]").forEach(item=>{item.classList.toggle("active",item===button);item.setAttribute("aria-pressed",String(item===button));});$("statusFilter").value="all";render();}));
+document.querySelectorAll("[data-quick]").forEach(button=>button.addEventListener("click",()=>{window.quickActivityFilter=button.dataset.quick;saveUiState();document.querySelectorAll("[data-quick]").forEach(item=>{item.classList.toggle("active",item===button);item.setAttribute("aria-pressed",String(item===button));});render();}));
 $("smartStartBtn").addEventListener("click",()=>{const id=$("smartStartBtn").dataset.next;if(!id)return;if(!currentMode)chooseMode("general");window.quickActivityFilter="all";document.querySelectorAll("[data-quick]").forEach(item=>item.classList.toggle("active",item.dataset.quick==="all"));$("searchInput").value=tasks.find(t=>t.id===id)?.title||"";render();$("taskGrid").scrollIntoView({behavior:"smooth",block:"start"});});
 $("openSyncSettings").addEventListener("click",()=>{const p=$("syncSettings");p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:"smooth",block:"start"});});
 $("closeSyncSettings").addEventListener("click",()=>{$("syncSettings").hidden=true;});
@@ -548,7 +543,7 @@ function setupResponsiveNavigation(){
 }
 setupResponsiveNavigation();
 window.addEventListener("popstate",()=>{const m=location.hash.startsWith("#area=")?location.hash.slice(6):null;if(["general","work","personal","pending"].includes(m)){currentMode=m;restoreUiState();render();}else{currentMode=null;$("activityWorkspace").hidden=true;$("modeChooser").hidden=false;render();}});
-restoreUiState();
+if(location.hash.startsWith("#area=")){const initialMode=location.hash.slice(6);if(["general","work","personal","pending"].includes(initialMode)){currentMode=initialMode;restoreUiState();}}else restoreUiState();
 /* V7.31: lista em primeiro plano; indicadores repetidos reunidos em um único bloco recolhível. */
 (()=>{const day=document.querySelector(".my-day-panel"),chooser=document.getElementById("modeChooser"),workspace=document.getElementById("activityWorkspace"),smart=document.getElementById("smartHomePanel"),progress=document.getElementById("progressDetails"),tools=document.getElementById("toolsDetails"),summary=document.querySelector(".activity-summary-wrap"),round=document.getElementById("roundPanel"),grid=document.getElementById("taskGrid");if(day&&chooser)day.after(chooser);if(chooser&&workspace)chooser.after(workspace);if(grid){const details=document.createElement("details");details.className="mobile-collapsible consolidated-summary";details.id="consolidatedSummary";details.innerHTML='<summary class="mobile-collapsible-summary"><span>📊 Resumos e indicadores</span><span class="collapse-hint">Pendências, críticas e progresso</span></summary><div class="mobile-collapsible-content" id="consolidatedSummaryContent"></div>';grid.after(details);const content=details.querySelector("#consolidatedSummaryContent");[smart,progress,summary,round].forEach(el=>{if(el)content.appendChild(el);});}if(grid&&tools)grid.closest("#activityWorkspace")?.after(tools);})();
 updateActivityCounts();
