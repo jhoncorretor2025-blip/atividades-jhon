@@ -551,7 +551,7 @@ html,body{max-width:100%;overflow-x:clip}
 .my-day-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .my-day-heading h3{margin:3px 0 4px;color:var(--ink);font-size:21px;font-weight:950}
 .my-day-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
-.my-day-total{display:flex;align-items:baseline;gap:5px;padding:8px 12px;border-radius:12px;background:var(--bg);white-space:nowrap}
+.my-day-total{display:flex;align-items:baseline;gap:8px;padding:8px 12px;border-radius:12px;background:var(--bg);white-space:nowrap}
 .my-day-total strong{font-size:22px;color:var(--ink);font-weight:950}
 .my-day-total small{font-size:10px;color:var(--muted);font-weight:750}
 .my-day-progress{margin:16px 0 13px}
