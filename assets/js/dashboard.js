@@ -522,7 +522,6 @@ $("openSyncSettings").addEventListener("click",()=>{const p=$("syncSettings");p.
 $("closeSyncSettings").addEventListener("click",()=>{$("syncSettings").hidden=true;});
 $("searchInput").addEventListener("input",()=>{saveUiState();render();});
 ["periodFilter","difficultyFilter","availableTimeFilter","availableEnergyFilter"].forEach(id=>$(id)?.addEventListener("change",()=>{saveUiState();render();}));
-$("searchInput").addEventListener("input",()=>{saveUiState();render();});
 $("resetBtn").addEventListener("click",()=>{if(!confirm("Desmarcar todas as atividades de hoje e limpar a fila de adiadas?"))return;done.clear();skipped.clear();deferred.clear();subtaskDone={};resetTaskSequence();resetRoundStates();saveSubtaskDone();saveDone();saveSkipped();saveDeferred();render();showToast("Atividades do dia reiniciadas.")});
 $("exportBtn").addEventListener("click",()=>{
  const lines=["ATIVIDADES DO JHON — TRABALHO E ROTINA PESSOAL", "Data: "+new Date().toLocaleDateString("pt-BR"),""];
