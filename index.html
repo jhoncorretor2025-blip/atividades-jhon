@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2563eb">
-<meta name="delta-version" content="V7.30">
-<title>Atividades do Jhon · Delta | V7.30</title>
-<link rel="stylesheet" href="./assets/css/app.css?v=29">
+<meta name="delta-version" content="V7.31">
+<title>Atividades do Jhon · Delta | V7.31</title>
+<link rel="stylesheet" href="./assets/css/app.css?v=30">
 </head>
 <body>
-<header><div class="head"><a class="brand home-brand" id="homeLink" href="#modeChooser" aria-label="Voltar ao início do site"><div class="logo">✅</div><div><div class="eyebrow">Rotina pessoal · Delta</div><h1>Minhas atividades <span class="version-pill" aria-label="Versão atual V7.30"> V7.30</span></h1></div></a><div class="head-actions"><button class="btn" id="resetBtn" type="button">↻ Reiniciar dia</button><button class="btn primary" id="exportBtn" type="button">⇩ Exportar resumo</button><button class="btn" id="themeBtn" type="button" aria-pressed="false">🌙 Tema escuro</button></div></div></header>
+<header><div class="head"><a class="brand home-brand" id="homeLink" href="#modeChooser" aria-label="Voltar ao início do site"><div class="logo">✅</div><div><div class="eyebrow">Rotina pessoal · Delta</div><h1>Minhas atividades <span class="version-pill" aria-label="Versão atual V7.31"> V7.31</span></h1></div></a><div class="head-actions"><button class="btn" id="resetBtn" type="button">↻ Reiniciar dia</button><button class="btn primary" id="exportBtn" type="button">⇩ Exportar resumo</button><button class="btn" id="themeBtn" type="button" aria-pressed="false">🌙 Tema escuro</button></div></div></header>
 <main>
 <div class="intro"><div><h2>Trabalho e rotina pessoal</h2><p>Organize as tarefas da imobiliária, seus projetos, estudos, saúde e lazer em um só lugar.</p></div><div class="date-label" id="todayLabel"></div></div>
 <section class="smart-home-panel" id="smartHomePanel" aria-label="Resumo inteligente"><div><span class="workspace-eyebrow">VISÃO INTELIGENTE</span><h3>🎯 Seu próximo passo</h3><p id="smartHomeMessage">Organizando suas prioridades de hoje...</p><strong id="smartNextTask">Carregando atividades...</strong></div><div class="smart-home-stats"><span><b id="smartPending">0</b><small>Pendentes</small></span><span><b id="smartCritical">0</b><small>Críticas</small></span><span><b id="smartProjects">0</b><small>Projetos</small></span></div><button class="toolbar-action primary" id="smartStartBtn" type="button">Começar pela próxima →</button></section>
@@ -73,7 +73,7 @@
    <button class="toolbar-action" id="openSyncSettings" type="button">☁️ Supabase (opcional)</button>
    <button class="toolbar-action" id="openGoogleSyncSettings" type="button">📊 Google Planilhas automático</button>
    <button class="toolbar-action" id="prefsBtn" type="button">↺ Restaurar preferências</button>
-   <button class="toolbar-action" id="openCentralSettings" type="button">⚙️ Configurações</button>
+   <button class="toolbar-action" id="openCentralSettings" type="button">⚙️ Configurar Supabase (opcional)</button>
   </div>
  </div>
 </section>
@@ -109,7 +109,7 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
  <div class="sync-form">
   <label for="googleScriptUrl">URL do app da Web (termina em /exec)</label><input id="googleScriptUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="url">
   <label for="googleSyncToken">Token privado de conexão</label><input id="googleSyncToken" type="password" placeholder="Token gerado pelo Google Apps Script" autocomplete="off">
-  <div class="sync-form-actions"><button class="toolbar-action primary" id="saveGoogleSync" type="button">🔗 Conectar e sincronizar</button><button class="toolbar-action" id="clearGoogleSync" type="button">Desconectar</button></div>
+  <div class="sync-form-actions"><button class="toolbar-action primary" id="saveGoogleSync" type="button">🔗 Conectar e sincronizar</button><button class="toolbar-action" id="clearGoogleSync" type="button" disabled>Desconectar</button></div>
   <details class="sync-help" open><summary>Ativação inicial — necessária uma única vez</summary>
    <ol>
     <li>Abra <a href="https://script.google.com/home/start" target="_blank" rel="noopener noreferrer">Google Apps Script</a> e crie um projeto.</li>
@@ -174,6 +174,7 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
  </div>
  <div id="analyticsContent"></div>
 </section>
+<section class="help-panel" id="helpPanel" hidden aria-label="Ajuda e diagnóstico"><div class="weekly-report-head"><div><span class="workspace-eyebrow">CENTRAL DE AJUDA</span><h3>ⓘ Ajuda e diagnóstico</h3><p>Orientações para usar o Atividades do Jhon com segurança.</p></div><button class="toolbar-action" id="closeHelp" type="button">✕ Fechar</button></div><div class="help-content"><p><b>Seus dados:</b> as atividades, marcações e preferências continuam salvas no armazenamento local deste navegador. A sincronização Google Planilhas é a conexão automática principal; Supabase é uma alternativa opcional.</p><p><b>Filtros:</b> ao trocar de área, os filtros são reiniciados. Se a lista ficar vazia, use “Limpar filtros”.</p><p><b>Contagens:</b> o catálogo inclui itens arquivados; a lista de hoje exclui itens arquivados, pausados e fora da programação do dia.</p><p><b>Diagnóstico:</b> teste marcar uma atividade e recarregar a página. Antes de limpar dados do navegador, crie um backup JSON.</p></div></section>
 <section class="weekly-report" id="weeklyReport" hidden aria-live="polite">
  <div class="weekly-report-head"><div><span class="workspace-eyebrow">ANÁLISE DA ROTINA</span><h3>📈 Evolução pessoal e relatório semanal</h3><p id="weeklyRange">Últimos 7 dias</p></div><button class="toolbar-action" id="closeWeeklyReport" type="button">✕ Fechar</button></div>
  <div class="weekly-kpis">
@@ -232,10 +233,10 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
   <button class="toolbar-action" id="clearFiltersBtn" type="button">Limpar filtros</button>
  </div>
 </div>
-<div class="section-head"><h3 id="taskListTitle">📋 Sua lista de atividades</h3><span class="count" id="resultCount">0 atividades</span></div>
+<p id="countExplanation" class="count-explanation" aria-live="polite"></p><div class="section-head"><h3 id="taskListTitle">📋 Sua lista de atividades</h3><span class="count" id="resultCount">0 atividades</span></div>
 <div class="grid" id="taskGrid" aria-live="polite"></div>
 </main>
-<footer><span>Atividades Jhon · Delta Imóveis</span><span>V7.30 · As classificações de esforço ficam salvas neste navegador.</span></footer>
+<footer><span>Atividades Jhon · Delta Imóveis</span><span>V7.31 · As classificações de esforço ficam salvas neste navegador.</span></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 <script>
@@ -273,7 +274,7 @@ grant select, insert, update, delete on public.activity_sync to authenticated;</
 <script src="./assets/js/analytics.js?v=21" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="./assets/js/sync.js?v=21" defer></script>
-<script src="./assets/js/dashboard.js?v=39" defer></script>
-<script src="./assets/js/google-sync.js?v=3" defer></script>
+<script src="./assets/js/dashboard.js?v=40" defer></script>
+<script src="./assets/js/google-sync.js?v=4" defer></script>
 </body>
 </html>
