@@ -270,7 +270,7 @@ function render(){
  renderRoundPanel();
  refreshArchiveManager();
  $("resultCount").textContent=list.length+" "+(list.length===1?"atividade":"atividades");
- const countNote=$("countExplanation");if(countNote){const registered=tasks.length,areaCount=scope.length,available=tasks.filter(t=>isTaskInMode(t,currentMode)&&!isTaskArchived(t)&&!isTaskPaused(t)&&isTaskVisibleToday(t)).length;countNote.textContent=registered+" cadastradas no catálogo · "+areaCount+" nesta área hoje · "+available+" disponíveis hoje antes dos filtros. Itens arquivados, pausados, de outras áreas ou fora da programação explicam as diferenças."; }
+ const countNote=$("countExplanation");if(countNote){const registered=tasks.length,areaCount=scope.length,available=tasks.filter(t=>isTaskInMode(t,currentMode)&&!isTaskArchived(t)&&!isTaskPaused(t)&&isTaskVisibleToday(t)).length;countNote.textContent=registered+" cadastradas no catálogo · "+areaCount+" elegíveis nesta área hoje · "+list.length+" exibidas após os filtros. "+Math.max(0,areaCount-list.length)+" ficam ocultas pelos filtros atuais. A diferença entre o catálogo e a área inclui outras áreas, itens arquivados/pausados e atividades fora da programação de hoje."; }
  grid.innerHTML=list.length?list.map((t,index)=>{
   const number=String(taskSequence[t.id]||index+1);
   const isDone=done.has(t.id), isSkipped=skipped.has(t.id), isDeferred=deferred.has(t.id);
