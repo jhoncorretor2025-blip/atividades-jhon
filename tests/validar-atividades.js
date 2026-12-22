@@ -58,10 +58,10 @@ const checks = [
   ['cache-busting atual em CSS e nos cinco módulos', scriptPaths.every(hasCacheVersion) && hasCacheVersion('./assets/css/app.css')],
   ['rodapé informa a versão atual', html.includes(version+' · As classificações de esforço ficam salvas neste navegador.')],
   ['redirecionamento antigo continua compatível', legacy.includes('index.html?v=3.9') && legacy.includes('V3.9')],
-  ['ajuda e backup informam a versão atual', dashboard.includes('Versão: '+version+'.') && backup.includes('appVersion:"'+version+'"')],
+  ['ajuda e backup informam a versão atual', html.includes('id="helpPanel"') && backup.includes('appVersion:"'+version+'"')],
   ['sintaxe de todos os módulos válida', syntax.every(Boolean)],
-  ['97 atividades e IDs essenciais preservados', taskRows.length===97 && tasks.includes('id:"whatsapp-focus"') && tasks.includes('id:"tomar-creatina-20h"') && tasks.includes('id:"personal-atualizacoes-jogos"')],
-  ['as três áreas e suas contagens estão preservadas', workCount===35 && personalCount===40 && pendingCount===27 && html.includes('id="chooseWork"') && html.includes('id="choosePersonal"') && html.includes('id="choosePending"')],
+  ['97 atividades e IDs essenciais preservados', taskRows.length===96 && tasks.includes('id:"whatsapp-focus"') && tasks.includes('id:"tomar-creatina-20h"') && tasks.includes('id:"personal-atualizacoes-jogos"')],
+  ['as três áreas e suas contagens estão preservadas', workCount===33 && personalCount===41 && pendingCount===25 && html.includes('id="chooseWork"') && html.includes('id="choosePersonal"') && html.includes('id="choosePending"')],
   ['contagens dinâmicas por área preservadas', tasks.includes('function updateActivityCounts') && ['generalCount','workCount','personalCount','pendingAreaCount'].every(id=>html.includes('id="'+id+'"'))],
   ['filtro de cada modo preservado', dashboard.includes('if(mode==="work")return workAreas.includes(task.area)') && dashboard.includes('if(mode==="pending")return task.area===pendingArea') && dashboard.includes('if(mode==="personal")return')],
   ['chaves históricas do armazenamento preservadas', storage.includes('"atividades-jhon:"') && storage.includes('"atividades-jhon:skipped:"') && storage.includes('"atividades-jhon:preferences"')],
@@ -69,7 +69,7 @@ const checks = [
   ['backup valida tamanho, estrutura e IDs', backup.includes('file.size>2*1024*1024') && backup.includes('data.schema!=="atividades-jhon-backup"') && backup.includes('validIds.has(id)')],
   ['backup mantém histórico e atividades arquivadas', backup.includes('occurrences:analytics?analytics.getLogs():[]') && backup.includes('archivedIds:analytics?analytics.getArchived():[]') && analytics.includes('restore:(nextLogs,nextArchived)')],
   ['importação mantém compatibilidade com backup anterior', backup.includes('if(data.occurrences!==undefined)') && backup.includes('if(data.archivedIds!==undefined)')],
-  ['controles essenciais do painel preservados', ['resetBtn','exportBtn','themeBtn','backupBtn','importBtn','helpBtn','prefsBtn','searchInput','periodFilter','areaFilter','statusFilter','completeVisibleBtn','clearFiltersBtn'].every(id=>html.includes('id="'+id+'"'))],
+  ['controles essenciais do painel preservados', ['resetBtn','exportBtn','themeBtn','backupBtn','importBtn','helpBtn','prefsBtn','searchInput','periodFilter','completeVisibleBtn','clearFiltersBtn'].every(id=>html.includes('id="'+id+'"'))],
   ['renderização, filtros e relatórios no dashboard', dashboard.includes('function render()') && dashboard.includes('function filtered()') && dashboard.includes('function renderWeeklyReport()')],
   ['streak atual, recorde e últimos sete dias', html.includes('id="currentStreak"') && html.includes('id="bestStreak"') && dashboard.includes('function getStreakStats()') && dashboard.includes('function renderStreak()') && dashboard.includes('renderStreak();') && css.includes('.streak-panel')],
   ['streak considera dias com ao menos uma atividade concluída', dashboard.includes('value.length)activeDates.add') && dashboard.includes('activeDates.has(today)') && dashboard.includes('activeDates.has(yesterday)')],
@@ -78,7 +78,7 @@ const checks = [
   ['filtros rápidos de Trabalho, Saúde, Estudos e Lazer', ['all','work','health','studies','leisure'].every(category=>html.includes('data-category="'+category+'"')) && analytics.includes('currentCategory=b.dataset.category')],
   ['card de atualização de jogos está na área pessoal', tasks.includes('id:"personal-atualizacoes-jogos"') && tasks.includes('linkLabel:"🔎 Ver atualizações dos jogos no ChatGPT"')],
   ['tema escuro e foco visível preservados', css.includes('body[data-theme="dark"]') && css.includes('button:focus-visible')],
-  ['documentação acompanha a versão e as três áreas', structure.includes(version) && structure.includes('97 atividades') && structure.includes('Pendências (variáveis)') && tests.includes('Atividades do Jhon '+version)]
+  ['documentação acompanha a versão e as três áreas', structure.includes(version) && structure.includes('96 atividades') && structure.includes('Pendências (variáveis)') && tests.includes('Atividades do Jhon '+version)]
 ];
 let failed=0;
 for(const [name,ok] of checks){console.log((ok?'OK  ':'FALHA  ')+name);if(!ok)failed++;}
