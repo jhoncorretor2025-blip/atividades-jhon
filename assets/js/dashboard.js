@@ -34,16 +34,14 @@ function filtered(){
   (status==="all"&&!isSkipped&&!isDone||(status==="done"&&isDone)||(status==="pending"&&!isDone&&!isSkipped)||(status==="attention"&&t.attention&&!isDone&&!isSkipped)||(status==="skipped"&&isSkipped))&&
   (quick==="all"||(quick==="mobile"&&!!t.desc&&t.desc.includes("📱"))||(quick==="avoided"&&(taskDeferralStats[t.id]?.count||0)>=2&&!isDone&&!isSkipped)||(quick==="critical"&&(t.critical||t.priority==="Crítica")&&!isDone&&!isSkipped)||(quick==="projects"&&t.area==="Projetos")||(quick==="pending"&&!isDone&&!isSkipped)||(quick==="attention"&&t.attention&&!isDone&&!isSkipped)||(quick==="done"&&isDone));
  });
- const fixed=matching.filter(t=>Number.isInteger(t.fixedPosition)).sort((a,b)=>a.fixedPosition-b.fixedPosition);
- const ordered=matching.filter(t=>!Number.isInteger(t.fixedPosition));
+ const ordered=matching.slice();
  const priorityRank=t=>(t.critical||t.priority==="Crítica")?0:t.urgent?1:t.attention?2:3;
  ordered.sort((a,b)=>priorityRank(a)-priorityRank(b)||(Number(taskTimeEstimates[a.id])||999999)-(Number(taskTimeEstimates[b.id])||999999)||String(a.title).localeCompare(String(b.title),"pt-BR"));
- fixed.forEach(t=>ordered.splice(Math.max(0,Math.min(ordered.length,t.fixedPosition-1)),0,t));
  // Atribui o número uma única vez, antes de mover adiadas para o fim.
  // Assim o cartão mantém seu número original durante toda a volta.
  assignTaskSequence(ordered);
  const deferredOrder=new Map([...deferred].map((id,index)=>[id,index]));
- const movable=ordered.filter(t=>!Number.isInteger(t.fixedPosition));
+ const movable=ordered.slice();
  movable.sort((a,b)=>{
   const aLater=deferredOrder.has(a.id), bLater=deferredOrder.has(b.id);
   if(aLater!==bLater)return aLater?1:-1;
@@ -71,8 +69,8 @@ function filtered(){
   });
  }
  const result=movable;
+ result.sort((a,b)=>priorityRank(a)-priorityRank(b)||((deferredOrder.has(a.id)?1:0)-(deferredOrder.has(b.id)?1:0))||(Number(taskTimeEstimates[a.id])||999999)-(Number(taskTimeEstimates[b.id])||999999));
  if(quick==="mobile")result.sort((a,b)=>(Number(taskTimeEstimates[a.id])||Infinity)-(Number(taskTimeEstimates[b.id])||Infinity));
- fixed.forEach(t=>result.splice(Math.max(0,Math.min(result.length,t.fixedPosition-1)),0,t));
  return result;
 }
 
