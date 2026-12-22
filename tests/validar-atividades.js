@@ -60,7 +60,7 @@ const checks = [
   ['redirecionamento antigo continua compatível', legacy.includes('index.html?v=3.9') && legacy.includes('V3.9')],
   ['ajuda e backup informam a versão atual', html.includes('id="helpPanel"') && backup.includes('appVersion:"'+version+'"')],
   ['sintaxe de todos os módulos válida', syntax.every(Boolean)],
-  ['97 atividades e IDs essenciais preservados', taskRows.length===96 && tasks.includes('id:"whatsapp-focus"') && tasks.includes('id:"tomar-creatina-20h"') && tasks.includes('id:"personal-atualizacoes-jogos"')],
+  ['96 atividades e IDs essenciais preservados', taskRows.length===96 && tasks.includes('id:"whatsapp-focus"') && tasks.includes('id:"tomar-creatina-20h"') && tasks.includes('id:"personal-atualizacoes-jogos"')],
   ['as três áreas e suas contagens estão preservadas', workCount===33 && personalCount===41 && pendingCount===25 && html.includes('id="chooseWork"') && html.includes('id="choosePersonal"') && html.includes('id="choosePending"')],
   ['contagens dinâmicas por área preservadas', tasks.includes('function updateActivityCounts') && ['generalCount','workCount','personalCount','pendingAreaCount'].every(id=>html.includes('id="'+id+'"'))],
   ['filtro de cada modo preservado', dashboard.includes('if(mode==="work")return workAreas.includes(task.area)') && dashboard.includes('if(mode==="pending")return task.area===pendingArea') && dashboard.includes('if(mode==="personal")return')],
