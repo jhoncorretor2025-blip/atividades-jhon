@@ -735,3 +735,18 @@ body[data-theme="dark"] .avoided-tag{background:#49301c;color:#ffd09d;border-col
 }
 #resultCount{display:inline-block;margin-left:10px;padding-left:2px;white-space:normal}
 .my-day-total{gap:8px}
+
+
+/* V7.35 — o checkbox fica visualmente oculto; o rótulo do wrapper é o único botão Concluir. */
+#taskGrid .complete-task-control{position:relative;}
+#taskGrid .complete-task-control .check{
+ position:absolute!important;opacity:0!important;width:1px!important;height:1px!important;
+ min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:0!important;clip-path:inset(50%)!important;overflow:hidden!important;
+ white-space:nowrap!important;pointer-events:none!important;
+}
+#taskGrid .complete-task-control .check:before,
+#taskGrid .complete-task-control .check:after{content:none!important;display:none!important;}
+#taskGrid .complete-task-control:focus-within{outline:3px solid #2563eb88;outline-offset:2px;}
+#taskGrid .complete-task-control:has(.check:checked){background:#64748b;}
+#taskGrid .complete-task-control:has(.check:disabled){opacity:.6;cursor:not-allowed;}
